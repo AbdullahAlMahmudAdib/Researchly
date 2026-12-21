@@ -4,8 +4,8 @@
 
 # Researchly
 
-[![PyPI version](https://img.shields.io/pypi/v/researchly)](https://pypi.org/project/researchly/2.0.0/)
-[![Python versions](https://img.shields.io/pypi/pyversions/researchly)](https://pypi.org/project/researchly/2.0.0/)
+[![PyPI version](https://img.shields.io/pypi/v/researchly)](https://pypi.org/project/researchly/2.0.1/)
+[![Python versions](https://img.shields.io/pypi/pyversions/researchly)](https://pypi.org/project/researchly/2.0.1/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 **AI-Powered Autonomous Research Assistant**
@@ -36,7 +36,7 @@ flags (`research_agent.py`) and legacy bridge routes remain supported.
 | --- | --- |
 | 🔬 **Research engine** | Planner → bounded search/extract loop → claim verification → adversarial critic → cited report |
 | 🔌 **5 providers** | 9Router (default), OpenAI-compatible, Anthropic, Gemini, Ollama — no silent fallback |
-| 🤖 **MCP server** | Local STDIO server `Researchly` 2.0.0, 6 tools + resources + prompts |
+| 🤖 **MCP server** | Local STDIO server `Researchly` 2.0.1, 6 tools + resources + prompts |
 | 🧩 **Harness integration** | One-command registration for OpenCode and Claude Code CLI |
 | 📄 **Exports** | Markdown, PDF, BibTeX, RIS |
 | 💾 **Local-first** | SQLite run history + memory, platform config/data dirs, keys never in `config.json` |
@@ -79,7 +79,7 @@ flowchart TD
 ## 🚀 Install
 
 Researchly is published on PyPI as
-[`researchly` 2.0.0](https://pypi.org/project/researchly/2.0.0/).
+[`researchly` 2.0.1](https://pypi.org/project/researchly/2.0.1/).
 
 ### Recommended: pipx
 
@@ -89,7 +89,7 @@ conflict with your system Python) and puts `researchly` on your PATH:
 
 ```bash
 pipx install researchly
-researchly --version        # researchly 2.0.0
+researchly --version        # researchly 2.0.1
 researchly setup            # first-run configuration wizard
 ```
 
@@ -148,7 +148,7 @@ researchly config path
 researchly integrate --harness opencode|claude|both
 ```
 
-`--version` prints `researchly 2.0.0`; `python -m researchly` is equivalent to
+`--version` prints `researchly 2.0.1`; `python -m researchly` is equivalent to
 the console script.
 
 ## 💻 Example
@@ -157,7 +157,7 @@ Real output from a verified run (trimmed):
 
 ```bash
 $ researchly doctor
-[PASS] Researchly: 2.0.0
+[PASS] Researchly: 2.0.1
 [PASS] MCP SDK: official `mcp` SDK installed (FastMCP transport)
 [PASS] Run database: ~/.local/share/researchly/research_runs.sqlite (0 run(s))
 10 check(s): 8 passed, 2 warning(s), 0 failure(s)
@@ -495,7 +495,8 @@ run here).
 ## Run
 
 ```bash
-cd ~/ai-research-assistant-v2
+git clone https://github.com/AbdullahAlMahmudAdib/Researchly.git
+cd Researchly
 python3 research_agent.py --topic "Model Context Protocol (MCP) overview"
 python3 research_agent.py --topic "Topic" --follow-up "Question?" --max-iterations 2
 python3 research_agent.py --help
@@ -604,5 +605,3 @@ licenses and are not relicensed by this project.
   workflow imported inactive (`48NFx4NRoB2DDGkm`) and linked. Not activated and
   not executed from inside n8n because the container environment was not changed
   without approval.
-- Sample reports: [`reports/live-demo-report.md`](reports/live-demo-report.md)
-  and the two latest quick-depth reports in `reports/`.

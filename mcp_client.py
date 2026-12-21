@@ -114,7 +114,7 @@ class StdioMCPClient:
             {
                 "protocolVersion": "2025-11-25",
                 "capabilities": {},
-                "clientInfo": {"name": "Researchly", "version": "2.0.0"},
+                "clientInfo": {"name": "Researchly", "version": "2.0.1"},
             },
             timeout=timeout,
         )

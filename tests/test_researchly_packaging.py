@@ -21,7 +21,7 @@ class PackagingMetadataTests(unittest.TestCase):
         self.assertEqual(project["name"], "researchly")
         self.assertEqual(project["description"], "AI-Powered Autonomous Research Assistant")
         self.assertIn(project["requires-python"], {">=3.11"})
-        self.assertEqual(researchly.__version__, "2.0.0")
+        self.assertEqual(researchly.__version__, "2.0.1")
 
     def test_console_script_entry_point(self) -> None:
         scripts = self.data["project"]["scripts"]

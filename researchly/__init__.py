@@ -9,7 +9,7 @@ re-implement the research engine.
 
 from __future__ import annotations
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 PRODUCT_NAME = "Researchly"
 PRODUCT_TAGLINE = "AI-Powered Autonomous Research Assistant"

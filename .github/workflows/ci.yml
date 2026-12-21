@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install "ruff==0.17.8" pytest build twine
+      - name: Lint with Ruff
+        run: ruff check .
+      - name: Run unittest suite
+        run: python -m unittest discover -s tests
+      - name: Run pytest suite
+        run: python -m pytest -q tests
+
+  build:
+    name: Build and verify distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+      - name: Build sdist and wheel
+        run: python -m build
+      - name: Check distributions
+        run: twine check dist/*
+      - name: Verify MIT license metadata and inclusion
+        run: |
+          python - <<'PY'
+          import glob
+          import tarfile
+          import zipfile
+
+          whl = sorted(glob.glob("dist/*.whl"))[0]
+          sdist = sorted(glob.glob("dist/*.tar.gz"))[0]
+          with zipfile.ZipFile(whl) as z:
+              names = z.namelist()
+              meta_name = [n for n in names if n.endswith("METADATA")][0]
+              meta = z.read(meta_name).decode()
+              assert "License-Expression: MIT" in meta, "wheel MIT license expression missing"
+              assert any(n.endswith("licenses/LICENSE") for n in names), "wheel LICENSE missing"
+          with tarfile.open(sdist) as t:
+              assert any(n.endswith("/LICENSE") for n in t.getnames()), "sdist LICENSE missing"
+          print("MIT metadata and LICENSE inclusion verified")
+          PY

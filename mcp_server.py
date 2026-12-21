@@ -30,7 +30,7 @@ from research_config import ResearchConfig
 from run_store import RunStore
 
 SERVER_NAME = "Researchly"
-SERVER_VERSION = "2.0.0"
+SERVER_VERSION = "2.0.1"
 DEFAULT_PROTOCOL_VERSION = "2025-11-25"
 SUPPORTED_PROTOCOL_VERSIONS = (
     "2025-11-25",

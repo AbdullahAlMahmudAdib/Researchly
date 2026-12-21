@@ -47,7 +47,7 @@ class ResearchlyCliTests(unittest.TestCase):
     def test_version_flag(self) -> None:
         code, out, _ = self._run(["--version"])
         self.assertEqual(code, 0)
-        self.assertIn("researchly 2.0.0", out)
+        self.assertIn("researchly 2.0.1", out)
 
     def test_parser_supports_required_commands(self) -> None:
         parser = cli.build_parser()
