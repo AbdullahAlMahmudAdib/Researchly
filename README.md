@@ -47,6 +47,7 @@ flags (`research_agent.py`) and legacy bridge routes remain supported.
 - [🏗️ How it works](#-how-it-works)
 - [🚀 Install](#-install)
 - [💻 Example](#-example)
+- [🔁 n8n workflow](#-n8n-workflow)
 - [🖥️ CLI commands](#-cli-commands)
 - [🛠️ First-run setup wizard](#-first-run-setup-wizard)
 - [🔌 Provider configuration and validation](#-provider-configuration-and-validation)
@@ -166,6 +167,52 @@ $ researchly ask "What is the Python programming language used for?" --depth qui
 # planner → search → evidence extraction → claim verification → critic → report
 # exports: Markdown · PDF · BibTeX · RIS
 ```
+
+## 🔁 n8n workflow
+
+Researchly ships a ready-to-import n8n workflow that drives the full
+research pipeline through the local Researchly bridge (`n8n_bridge.py` —
+routes in [docs/API.md](docs/API.md)):
+
+```bash
+docker run -d --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n:latest
+python3 n8n_bridge.py --host 127.0.0.1 --port 8788   # bridge the workflow calls
+# then import workflows/ai-research-assistant-advanced-workflow.json in the n8n UI
+```
+
+If bridge bearer auth is enabled, also pass `RESEARCH_BRIDGE_URL` /
+`RESEARCH_BRIDGE_TOKEN` in the n8n container environment.
+
+**What the workflow does** (34 nodes):
+
+- **Triggers & input** — manual *Execute workflow*, Webhook, or Form trigger
+  (Telegram trigger included, disabled by default). Edit the *Research
+  Request* node for manual runs, or send dynamic input via webhook/form;
+  the request is validated as JSON before anything runs.
+- **Plan, with optional approval gate** — `1 · Start (Recall + Plan)` calls
+  the bridge. When approval is required, the run pauses on a form
+  (*Paused for Approval?* → *Wait for Approval* → *Approval Decision*);
+  continuing without approval stops with an explicit error.
+- **Bounded research loop** — `2 · Research Step` runs the engine's bounded
+  search/extract loop, gated by *Planned Queries?*, *Continue Research
+  Loop?* and *Has Sources?*, with StopAndError branches for empty
+  queries/sources instead of silently continuing.
+- **Verify & critique** — `3 · Verify Claims` checks every claim against
+  evidence, then `4 · Final Critique` either loops feedback or proceeds.
+- **Write, save & follow-up** — `5 · Write Report` and
+  `6 · Save Report & Memory` persist the result through the bridge;
+  follow-up questions route to `7 · Answer Follow-up`.
+- **Validate & deliver** — the final JSON is validated, optionally delivered
+  to a configured webhook, and finished with a summary output (*Done*). A
+  companion error workflow (`workflows/ai-research-assistant-error-workflow.json`)
+  handles workflow-level errors.
+
+<div align="center">
+<img src="assets/n8n-workflow.png" alt="Researchly advanced research workflow (34 nodes) open in a local n8n editor" width="100%">
+</div>
+
+*Screenshot: `AI Research Assistant — Advanced Autonomous Workflow` (34 nodes)
+open in a local n8n instance via Docker (zoom-to-fit view).*
 
 ## 🛠️ First-run setup wizard
 
