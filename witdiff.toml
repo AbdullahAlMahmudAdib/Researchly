@@ -1,0 +1,42 @@
+[project]
+language = "python"
+
+[verification]
+test_command = [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests",
+]
+test_globs = [
+    "tests/test_*.py",
+    "tests/**/test_*.py",
+    "**/test_*.py",
+]
+extra_test_paths = []
+block_on_integrity_findings = true
+max_output_bytes = 16384
+targeted_test_selection = false
+timeout_secs = 900
+flake_repeats = 1
+flake_symmetric = false
+base_dependency_dirs = []
+sandbox_env = []
+sandbox_network = true
+mutation = false
+coverage = false
+isolate_experiments = false
+max_mutants = 25
+max_mutants_per_function = 5
+framework = "pytest"
+signing_failure_exit_code = 1
+
+[gate]
+strict = false
+fail_on_no_changed_tests = false
+require_signature = false
+
+[policy]
+rules = []
+ignore_paths = []

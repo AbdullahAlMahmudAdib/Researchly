@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "description": "18-question golden set for synthetic verification/coverage evaluation and scoring of saved live runs.",
+  "questions": [
+    {
+      "id": "Q01",
+      "topic": "Model Context Protocol (MCP)",
+      "question": "What is the Model Context Protocol (MCP) and how does it connect AI applications to tools?",
+      "keywords": [
+        "json-rpc",
+        "tools",
+        "resources",
+        "prompts"
+      ],
+      "subquestions": [
+        "What is Model Context Protocol (MCP) and what problem does it solve?",
+        "What evidence supports the main claims about Model Context Protocol (MCP)?",
+        "What are the limitations, contradictions, or recency concerns for Model Context Protocol (MCP)?"
+      ],
+      "primary": "docs.example.org",
+      "secondary": "research.example.net",
+      "common": "The Model Context Protocol is an open standard that connects AI applications to external tools and data through JSON-RPC 2.0.",
+      "single": "MCP servers expose tools, resources, and prompts through a capability negotiation handshake.",
+      "old": "The latest MCP release in 2026 includes a new streaming transport mode.",
+      "contradiction": "However, some integrators report that MCP does not use JSON-RPC 2.0 for transport framing.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q02",
+      "topic": "OAuth 2.0 authorization framework",
+      "question": "How does OAuth 2.0 authorize third-party access to protected resources?",
+      "keywords": [
+        "authorization",
+        "access token",
+        "consent",
+        "authorization server"
+      ],
+      "subquestions": [
+        "What is OAuth 2.0 authorization framework and what problem does it solve?",
+        "What evidence supports the main claims about OAuth 2.0 authorization framework?",
+        "What are the limitations, contradictions, or recency concerns for OAuth 2.0 authorization framework?"
+      ],
+      "primary": "ietf.org",
+      "secondary": "security.example.net",
+      "common": "OAuth 2.0 is an authorization framework that enables third-party applications to obtain limited access to a resource.",
+      "single": "OAuth 2.0 access tokens are issued by an authorization server after the resource owner grants consent.",
+      "old": "The latest 2026 OAuth update retires all bearer tokens in favour of new proof-of-possession formats.",
+      "contradiction": "However, some deployments claim that OAuth 2.0 is only an authentication protocol and never an authorization framework.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q03",
+      "topic": "Transport Layer Security (TLS)",
+      "question": "How does TLS provide confidentiality and integrity for data in transit?",
+      "keywords": [
+        "tls",
+        "encryption",
+        "certificate",
+        "handshake"
+      ],
+      "subquestions": [
+        "What is Transport Layer Security (TLS) and what problem does it solve?",
+        "What evidence supports the main claims about Transport Layer Security (TLS)?",
+        "What are the limitations, contradictions, or recency concerns for Transport Layer Security (TLS)?"
+      ],
+      "primary": "ietf.org",
+      "secondary": "security.example.net",
+      "common": "TLS is a cryptographic protocol that provides confidentiality and integrity for data in transit using handshake-negotiated keys.",
+      "single": "TLS 1.3 removes static RSA key exchange and reduces the handshake to a single round trip.",
+      "old": "The latest 2026 TLS guidance deprecates certificate transparency for all public websites.",
+      "contradiction": "However, some commentators claim that TLS provides encryption only when certificates are disabled.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q04",
+      "topic": "SQLite database engine",
+      "question": "How does SQLite store and manage a relational database in a single file?",
+      "keywords": [
+        "sqlite",
+        "embedded",
+        "single file",
+        "write-ahead"
+      ],
+      "subquestions": [
+        "What is SQLite database engine and what problem does it solve?",
+        "What evidence supports the main claims about SQLite database engine?",
+        "What are the limitations, contradictions, or recency concerns for SQLite database engine?"
+      ],
+      "primary": "sqlite.org",
+      "secondary": "db-review.example.net",
+      "common": "SQLite is a self-contained embedded relational database engine stored in a single cross-platform disk file.",
+      "single": "SQLite uses write-ahead logging to allow concurrent readers alongside a single writer.",
+      "old": "The latest 2026 SQLite release removes support for SQL indexes entirely.",
+      "contradiction": "However, some observers claim that SQLite requires a separate server process for every database.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q05",
+      "topic": "WebAssembly runtime format",
+      "question": "What is WebAssembly and what are its main capabilities and limits?",
+      "keywords": [
+        "webassembly",
+        "binary",
+        "compilation",
+        "host"
+      ],
+      "subquestions": [
+        "What is WebAssembly runtime format and what problem does it solve?",
+        "What evidence supports the main claims about WebAssembly runtime format?",
+        "What are the limitations, contradictions, or recency concerns for WebAssembly runtime format?"
+      ],
+      "primary": "w3.org",
+      "secondary": "runtime-review.example.net",
+      "common": "WebAssembly is a binary instruction format designed as a portable compilation target for web and non-web environments.",
+      "single": "WebAssembly modules can import host functions and export functions, memories, and tables.",
+      "old": "The latest 2026 WebAssembly draft bans linear memory in browser engines.",
+      "contradiction": "However, some readers claim that WebAssembly source code is executed directly without any compilation.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q06",
+      "topic": "HTTP/2 protocol",
+      "question": "How does HTTP/2 multiplex streams over a single connection?",
+      "keywords": [
+        "http/2",
+        "multiplex",
+        "streams",
+        "header compression"
+      ],
+      "subquestions": [
+        "What is HTTP/2 protocol and what problem does it solve?",
+        "What evidence supports the main claims about HTTP/2 protocol?",
+        "What are the limitations, contradictions, or recency concerns for HTTP/2 protocol?"
+      ],
+      "primary": "ietf.org",
+      "secondary": "protocol-review.example.net",
+      "common": "HTTP/2 is a binary framing protocol that multiplexes concurrent streams over a single TCP connection.",
+      "single": "HTTP/2 uses HPACK header compression to reduce the size of repeated request headers.",
+      "old": "The latest 2026 HTTP/2 profile removes multiplexing from all compliant servers.",
+      "contradiction": "However, some blog posts claim that HTTP/2 opens a separate TCP connection for every request.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q07",
+      "topic": "Git version control system",
+      "question": "How does Git store version history as a distributed version control system?",
+      "keywords": [
+        "git",
+        "distributed",
+        "snapshot",
+        "hash"
+      ],
+      "subquestions": [
+        "What is Git version control system and what problem does it solve?",
+        "What evidence supports the main claims about Git version control system?",
+        "What are the limitations, contradictions, or recency concerns for Git version control system?"
+      ],
+      "primary": "git-scm.com",
+      "secondary": "vcs-review.example.net",
+      "common": "Git is a distributed version control system that stores snapshots of files in a content-addressed object database.",
+      "single": "Git commits are identified by SHA-1 or SHA-256 hashes computed over commit contents and parent pointers.",
+      "old": "The latest 2026 Git release deletes the concept of branches from its data model.",
+      "contradiction": "However, some writers claim that Git requires a central server to create any commit.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q08",
+      "topic": "DNS domain name system",
+      "question": "How does DNS resolve domain names into records?",
+      "keywords": [
+        "dns",
+        "domain",
+        "records",
+        "ttl"
+      ],
+      "subquestions": [
+        "What is DNS domain name system and what problem does it solve?",
+        "What evidence supports the main claims about DNS domain name system?",
+        "What are the limitations, contradictions, or recency concerns for DNS domain name system?"
+      ],
+      "primary": "ietf.org",
+      "secondary": "network-review.example.net",
+      "common": "DNS is a hierarchical naming system that maps domain names to records such as IP addresses through distributed resolution.",
+      "single": "DNS responses can be cached according to record TTL values to reduce lookup latency.",
+      "old": "The latest 2026 DNS standard replaces all A records with blockchain registries.",
+      "contradiction": "However, some claims assert that DNS resolution always queries a single central root server per request.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q09",
+      "topic": "Docker container isolation",
+      "question": "How do Docker containers isolate applications on a shared kernel?",
+      "keywords": [
+        "docker",
+        "container",
+        "isolated",
+        "kernel"
+      ],
+      "subquestions": [
+        "What is Docker container isolation and what problem does it solve?",
+        "What evidence supports the main claims about Docker container isolation?",
+        "What are the limitations, contradictions, or recency concerns for Docker container isolation?"
+      ],
+      "primary": "docs.docker.com",
+      "secondary": "container-review.example.net",
+      "common": "Docker containers package an application with its dependencies and run as isolated processes on a shared operating system kernel.",
+      "single": "Docker images are built from layered filesystems described by a Dockerfile.",
+      "old": "The latest 2026 Docker release removes all support for container images and layers.",
+      "contradiction": "However, some articles claim that Docker containers each require a full separate virtual machine kernel.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q10",
+      "topic": "JSON data interchange format",
+      "question": "What are the syntax rules and limitations of JSON data interchange?",
+      "keywords": [
+        "json",
+        "objects",
+        "arrays",
+        "numbers"
+      ],
+      "subquestions": [
+        "What is JSON data interchange format and what problem does it solve?",
+        "What evidence supports the main claims about JSON data interchange format?",
+        "What are the limitations, contradictions, or recency concerns for JSON data interchange format?"
+      ],
+      "primary": "rfc-editor.org",
+      "secondary": "data-review.example.net",
+      "common": "JSON is a lightweight text-based data interchange format built from objects, arrays, strings, numbers, booleans, and null.",
+      "single": "JSON numbers follow decimal syntax but implementations may limit precision or range.",
+      "old": "The latest 2026 JSON revision removes arrays and replaces them with XML elements.",
+      "contradiction": "However, some posts claim that JSON supports comments and trailing commas as mandatory core syntax.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q11",
+      "topic": "GraphQL query language",
+      "question": "How does GraphQL let clients query typed API schemas?",
+      "keywords": [
+        "graphql",
+        "query",
+        "schema",
+        "resolvers"
+      ],
+      "subquestions": [
+        "What is GraphQL query language and what problem does it solve?",
+        "What evidence supports the main claims about GraphQL query language?",
+        "What are the limitations, contradictions, or recency concerns for GraphQL query language?"
+      ],
+      "primary": "graphql.org",
+      "secondary": "api-review.example.net",
+      "common": "GraphQL is a query language and runtime for APIs that lets clients request specific fields through a typed schema.",
+      "single": "GraphQL resolvers fetch field values and may batch or cache work across a query.",
+      "old": "The latest 2026 GraphQL specification removes typed schemas and requires REST endpoints.",
+      "contradiction": "However, some claims state that GraphQL always returns every field in the database regardless of the query.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q12",
+      "topic": "OpenTelemetry observability",
+      "question": "How does OpenTelemetry standardize traces, metrics, and logs?",
+      "keywords": [
+        "opentelemetry",
+        "traces",
+        "metrics",
+        "logs"
+      ],
+      "subquestions": [
+        "What is OpenTelemetry observability and what problem does it solve?",
+        "What evidence supports the main claims about OpenTelemetry observability?",
+        "What are the limitations, contradictions, or recency concerns for OpenTelemetry observability?"
+      ],
+      "primary": "opentelemetry.io",
+      "secondary": "observability-review.example.net",
+      "common": "OpenTelemetry is an open-source observability framework that standardizes collection of traces, metrics, and logs.",
+      "single": "OpenTelemetry collectors receive telemetry over OTLP and export it to configured backends.",
+      "old": "The latest 2026 OpenTelemetry release drops trace and metric signals permanently.",
+      "contradiction": "However, some vendors claim that OpenTelemetry only stores logs and never handles distributed traces.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q13",
+      "topic": "Retrieval-augmented generation (RAG)",
+      "question": "How does retrieval-augmented generation (RAG) reduce factual hallucinations?",
+      "keywords": [
+        "retrieval",
+        "grounding",
+        "documents",
+        "generation"
+      ],
+      "subquestions": [
+        "How does RAG retrieve relevant documents?",
+        "How does grounding reduce hallucinations?",
+        "What are RAG limitations?"
+      ],
+      "primary": "arxiv.example.org",
+      "secondary": "rag-review.example.net",
+      "common": "Retrieval-augmented generation (RAG) combines a retrieval step over an external document index with a language-model generation step grounded in the retrieved passages.",
+      "single": "RAG systems typically chunk documents, embed them, retrieve the top passages for a query, and include those passages in the generation prompt.",
+      "old": "The latest 2026 RAG standard removes external retrieval entirely and relies only on model parameters.",
+      "contradiction": "However, some commentators claim that RAG always eliminates hallucinations completely and never needs citation checks.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q14",
+      "topic": "QUIC transport protocol",
+      "question": "What problems does the QUIC transport protocol solve compared with TCP?",
+      "keywords": [
+        "quic",
+        "udp",
+        "tls",
+        "streams"
+      ],
+      "subquestions": [
+        "What transport does QUIC run over?",
+        "How does QUIC handle loss and streams?",
+        "How does QUIC integrate encryption?"
+      ],
+      "primary": "ietf.org",
+      "secondary": "transport-review.example.net",
+      "common": "QUIC is a transport protocol built on UDP that provides multiplexed streams, low-latency connection establishment, and integrated TLS 1.3 encryption.",
+      "single": "QUIC avoids head-of-line blocking between streams by tracking stream data independently within packets.",
+      "old": "The latest 2026 QUIC specification forbids encryption and requires plaintext UDP packets.",
+      "contradiction": "However, some posts claim that QUIC runs directly over TCP and cannot use TLS.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q15",
+      "topic": "Kubernetes container orchestration",
+      "question": "How does Kubernetes schedule and manage containerized workloads?",
+      "keywords": [
+        "kubernetes",
+        "pods",
+        "control plane",
+        "scheduler"
+      ],
+      "subquestions": [
+        "How does the scheduler place pods?",
+        "What does the control plane manage?",
+        "How is desired state reconciled?"
+      ],
+      "primary": "kubernetes.io",
+      "secondary": "cloud-review.example.net",
+      "common": "Kubernetes is a container orchestration system that runs workloads in pods and continuously reconciles cluster state toward declared desired state.",
+      "single": "The Kubernetes control plane includes an API server, a scheduler that assigns pods to nodes, and controllers that reconcile resources.",
+      "old": "The latest 2026 Kubernetes release removes pods and requires every container to run as a separate physical machine.",
+      "contradiction": "However, some articles claim that Kubernetes executes containers without any scheduler or control plane.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q16",
+      "topic": "PostgreSQL MVCC",
+      "question": "How does PostgreSQL implement MVCC and transaction isolation?",
+      "keywords": [
+        "postgresql",
+        "mvcc",
+        "snapshot",
+        "vacuum"
+      ],
+      "subquestions": [
+        "How does MVCC handle concurrent reads and writes?",
+        "How do snapshots isolate transactions?",
+        "What does vacuum reclaim?"
+      ],
+      "primary": "postgresql.org",
+      "secondary": "database-review.example.net",
+      "common": "PostgreSQL uses multiversion concurrency control (MVCC) so readers and writers do not block each other by maintaining row versions and transaction snapshots.",
+      "single": "PostgreSQL VACUUM reclaims storage from row versions that are no longer visible to any active transaction.",
+      "old": "The latest 2026 PostgreSQL release removes MVCC and forces all transactions to take global write locks.",
+      "contradiction": "However, some claims state that PostgreSQL readers always block writers on every table row.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q17",
+      "topic": "CRDT distributed data types",
+      "question": "How do CRDTs enable conflict-free replicated data across replicas?",
+      "keywords": [
+        "crdt",
+        "replica",
+        "merge",
+        "commutative"
+      ],
+      "subquestions": [
+        "What defines a CRDT?",
+        "How do replicas merge updates?",
+        "What are CRDT tradeoffs?"
+      ],
+      "primary": "crdt.example.org",
+      "secondary": "distributed-review.example.net",
+      "common": "Conflict-free replicated data types (CRDTs) are data structures whose concurrent updates can be merged deterministically by replicas without coordination.",
+      "single": "CRDT merge functions are typically associative, commutative, and idempotent so replica updates converge regardless of message order.",
+      "old": "The latest 2026 CRDT specification requires every operation to obtain a central global lock before writing.",
+      "contradiction": "However, some readers claim that CRDT replicas diverge permanently after any concurrent update.",
+      "contradiction_expected": true
+    },
+    {
+      "id": "Q18",
+      "topic": "Vector databases and similarity search",
+      "question": "How do vector databases support approximate nearest-neighbor similarity search?",
+      "keywords": [
+        "vector",
+        "embedding",
+        "nearest",
+        "index"
+      ],
+      "subquestions": [
+        "How are embeddings stored and indexed?",
+        "How does approximate nearest-neighbor search trade accuracy?",
+        "What are vector search limitations?"
+      ],
+      "primary": "vector-db.example.org",
+      "secondary": "search-review.example.net",
+      "common": "Vector databases store high-dimensional embedding vectors and use approximate nearest-neighbor indexes to retrieve similar items efficiently.",
+      "single": "Approximate nearest-neighbor indexes such as HNSW or IVF trade some recall for large gains in search speed and memory.",
+      "old": "The latest 2026 vector database standard requires exact exhaustive scans of every vector and forbids indexes.",
+      "contradiction": "However, some posts claim that vector search compares only keywords and cannot use embeddings.",
+      "contradiction_expected": true
+    }
+  ]
+}

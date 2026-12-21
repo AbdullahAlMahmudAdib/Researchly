@@ -1,0 +1,50 @@
+direction: right
+
+user: "User / CLI" {
+  cli: "research_agent.py CLI"
+  n8n: "n8n workflow (inactive JSON)"
+  bridge: "n8n_bridge.py (localhost/LAN + CIDR allow-list)"
+}
+
+orchestrator: "advanced_research.py (state machine)" {
+  recall: "start_research\nmemory recall (context only) + planner"
+  loop: "bounded loop\nmax 3 iterations (1-5)"
+  step: "run_research_step\nsearch -> rank/select -> extract -> evidence -> critic"
+  verify: "verify_state\nclaim-level verifier + exact quote checks"
+  critique: "critique_state\nfinal critique (no new research)"
+  report: "report_state\n11-section report + code-inserted citations"
+  save: "save_state\nmarkdown file + SQLite memory"
+  follow: "followup_state\nanswer + persist follow-up"
+}
+
+planner: "research_planner.py\nstructured plan + gap queries + repeated-query filter"
+state: "research_state.py\nplan, pages, evidence, claims, verification, iterations"
+cache: "research_cache.py\nsearch/page JSON cache (TTL)"
+browser: "browser_tools.py + Playwright MCP\nsearch engines + page text extraction"
+eval: "source_evaluation.py\nauthority, recency, relevance, quality, dedupe, ranking"
+extract: "evidence_extraction.py\nuntrusted wrappers + exact-passage validation"
+claimv: "claim_verification.py\n5 statuses, corroboration, conflicts, recency, fallback"
+critic: "research_critic.py\ncoverage critic + final critic"
+writer: "report_writer.py\n11 sections + claim-level evidence table"
+memory: "memory.py\nSQLite additive schema"
+llm: "agent_core.py -> 9Router\nfree model only"
+
+cli -> orchestrator
+n8n -> bridge -> orchestrator
+user -> cli
+orchestrator -> state
+orchestrator -> planner
+orchestrator -> cache
+orchestrator -> browser
+orchestrator -> eval
+orchestrator -> extract
+orchestrator -> claimv
+orchestrator -> critic
+orchestrator -> writer
+planner -> llm
+extract -> llm
+claimv -> llm
+critic -> llm
+writer -> llm
+orchestrator -> memory
+cache -> browser

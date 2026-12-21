@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+.cache/
+.playwright-mcp/
+data/
+reports/
+exports/
+references/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

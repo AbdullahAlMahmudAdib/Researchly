@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-20T11:07:00+00:00",
+  "evaluation_type": "live run scoring (actual saved bridge runs)",
+  "run_db": "data/research_runs.sqlite",
+  "runs_scored": 2,
+  "mean_keyword_recall": 1.0,
+  "mean_citation_precision": 1.0,
+  "mean_support_rate": 0.8125,
+  "mean_coverage_rate": 0.5,
+  "total_tokens_used": 33488,
+  "total_latency_seconds": 210.527,
+  "runs": [
+    {
+      "run_id": "20261220T105419Z-e61cfc5b",
+      "status": "completed",
+      "topic": "What is the Model Context Protocol (MCP) and how does it securely connect AI applications to tools?",
+      "matched_golden_id": "Q01",
+      "matched_golden_question": "What is the Model Context Protocol (MCP) and how does it connect AI applications to tools?",
+      "report_chars": 10874,
+      "sources": 2,
+      "claims": 8,
+      "keyword_recall": 1.0,
+      "keyword_hits": [
+        "json-rpc",
+        "tools",
+        "resources",
+        "prompts"
+      ],
+      "citation_precision": 1.0,
+      "support_rate": 0.75,
+      "coverage_rate": 0.6,
+      "contradiction_detected": false,
+      "contradiction_expected": true,
+      "validation_issues": 0,
+      "tokens_used": 19134,
+      "latency_seconds": 107.526,
+      "trace_steps": [
+        {
+          "step": "plan",
+          "status": "ok",
+          "duration_ms": 18723
+        },
+        {
+          "step": "research_iteration_1",
+          "status": "ok",
+          "duration_ms": 39815
+        },
+        {
+          "step": "verify",
+          "status": "ok",
+          "duration_ms": 24652
+        },
+        {
+          "step": "critique",
+          "status": "ok",
+          "duration_ms": 12698
+        },
+        {
+          "step": "report",
+          "status": "ok",
+          "duration_ms": 6331
+        },
+        {
+          "step": "save",
+          "status": "ok",
+          "duration_ms": 426
+        },
+        {
+          "step": "followup",
+          "status": "ok",
+          "duration_ms": 4881
+        }
+      ]
+    },
+    {
+      "run_id": "20261220T105740Z-56ca3909",
+      "status": "completed",
+      "topic": "How does retrieval-augmented generation (RAG) reduce factual hallucinations?",
+      "matched_golden_id": "Q13",
+      "matched_golden_question": "How does retrieval-augmented generation (RAG) reduce factual hallucinations?",
+      "report_chars": 13117,
+      "sources": 2,
+      "claims": 8,
+      "keyword_recall": 1.0,
+      "keyword_hits": [
+        "retrieval",
+        "grounding",
+        "documents",
+        "generation"
+      ],
+      "citation_precision": 1.0,
+      "support_rate": 0.875,
+      "coverage_rate": 0.4,
+      "contradiction_detected": false,
+      "contradiction_expected": true,
+      "validation_issues": 0,
+      "tokens_used": 14354,
+      "latency_seconds": 103.001,
+      "trace_steps": [
+        {
+          "step": "plan",
+          "status": "ok",
+          "duration_ms": 6659
+        },
+        {
+          "step": "research_iteration_1",
+          "status": "ok",
+          "duration_ms": 48731
+        },
+        {
+          "step": "verify",
+          "status": "ok",
+          "duration_ms": 10029
+        },
+        {
+          "step": "critique",
+          "status": "ok",
+          "duration_ms": 14119
+        },
+        {
+          "step": "report",
+          "status": "ok",
+          "duration_ms": 23037
+        },
+        {
+          "step": "save",
+          "status": "ok",
+          "duration_ms": 426
+        }
+      ]
+    }
+  ]
+}

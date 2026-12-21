@@ -1,0 +1,1546 @@
+{
+  "name": "AI Research Assistant — Advanced Autonomous Workflow",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -140
+      ],
+      "id": "f4ff44c9-44d6-5220-8cf5-c62c15026988",
+      "name": "When clicking ‘Execute workflow’",
+      "notes": "Manual trigger (existing). Uses the defaults below when no input is provided.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-research-assistant/run",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -460,
+        60
+      ],
+      "id": "7c534c9b-2aa8-5617-9518-a5c39b570471",
+      "name": "NEW · Webhook Trigger (dynamic input)",
+      "webhookId": "6c4666d6-288d-5f7f-9528-fed39a8b69c0",
+      "notes": "NEW: POST JSON {topic, follow_up, max_iterations, depth, source_types, ...}. Enable header auth with an n8n credential for non-local use.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "formTitle": "AI Research Assistant",
+        "formDescription": "Enter a research topic. The autonomous research engine will plan, search, extract, verify, critique, and write a cited report.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Research topic",
+              "fieldName": "topic",
+              "fieldType": "text",
+              "placeholder": "What should the assistant research?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Follow-up question (optional)",
+              "fieldName": "follow_up",
+              "fieldType": "textarea",
+              "placeholder": "Optional question answered from the saved report",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Max iterations (1-5)",
+              "fieldName": "max_iterations",
+              "fieldType": "number",
+              "defaultValue": 3,
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Depth",
+              "fieldName": "depth",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "quick"
+                  },
+                  {
+                    "option": "standard"
+                  },
+                  {
+                    "option": "deep"
+                  }
+                ]
+              },
+              "defaultValue": "standard",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Source types (web,academic)",
+              "fieldName": "source_types",
+              "fieldType": "text",
+              "placeholder": "web",
+              "defaultValue": "web",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Output language",
+              "fieldName": "output_language",
+              "fieldType": "text",
+              "defaultValue": "English",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Audience",
+              "fieldName": "audience",
+              "fieldType": "text",
+              "defaultValue": "general",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Citation style (APA/IEEE/BibTeX)",
+              "fieldName": "citation_style",
+              "fieldType": "text",
+              "defaultValue": "APA",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Require human approval before report/save",
+              "fieldName": "require_human_approval",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "yes"
+                  }
+                ]
+              },
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Delivery channel (none/webhook)",
+              "fieldName": "delivery_channel",
+              "fieldType": "text",
+              "defaultValue": "none",
+              "requiredField": false
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -460,
+        280
+      ],
+      "id": "c2c09657-4e3c-552e-9eb7-fd4e02e138e6",
+      "name": "NEW · Form Trigger (dynamic input)",
+      "webhookId": "9da02dc4-09d1-5daa-b32e-e2602b7439c2",
+      "notes": "NEW: browser form for dynamic research requests. Runs when the workflow is active.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -460,
+        500
+      ],
+      "id": "15f13cde-fd70-5dbb-84df-4fb8a580d6c8",
+      "name": "NEW · Telegram Trigger (optional, disabled)",
+      "disabled": true,
+      "notes": "NEW/optional: enable after adding a Telegram credential. Message text should include the topic; map fields in Validate Input JSON.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1887e2e-af43-5c27-9704-90886a213a39",
+              "name": "topic",
+              "value": "={{ (($json.body || $json).topic ?? ($json.body || $json)['Research topic'] ?? 'What is Model Context Protocol (MCP), and how does it work?') }}",
+              "type": "string"
+            },
+            {
+              "id": "928deb19-5e97-5783-bc75-e012901fae05",
+              "name": "follow_up",
+              "value": "={{ (($json.body || $json).follow_up ?? ($json.body || $json)['Follow-up question (optional)'] ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "30b66cfc-0004-5f83-a529-272ca9cf57bc",
+              "name": "max_iterations",
+              "value": "={{ (($json.body || $json).max_iterations ?? ($json.body || $json)['Max iterations (1-5)'] ?? 3) }}",
+              "type": "number"
+            },
+            {
+              "id": "6d65795e-32af-5d53-aff6-487955a7d30d",
+              "name": "depth",
+              "value": "={{ (($json.body || $json).depth ?? ($json.body || $json)['Depth'] ?? 'standard') }}",
+              "type": "string"
+            },
+            {
+              "id": "5107db5e-0c34-5e95-9360-f53bd192a7e6",
+              "name": "source_types",
+              "value": "={{ (($json.body || $json).source_types ?? ($json.body || $json)['Source types (web,academic)'] ?? 'web') }}",
+              "type": "string"
+            },
+            {
+              "id": "cdbbc567-d1ba-5a8e-a70c-af19b423f20f",
+              "name": "output_language",
+              "value": "={{ (($json.body || $json).output_language ?? ($json.body || $json)['Output language'] ?? 'English') }}",
+              "type": "string"
+            },
+            {
+              "id": "cea6e0c9-07c5-5812-b6f8-480d0986edc9",
+              "name": "audience",
+              "value": "={{ (($json.body || $json).audience ?? ($json.body || $json)['Audience'] ?? 'general') }}",
+              "type": "string"
+            },
+            {
+              "id": "38eb32bc-22f1-5d22-9fd6-7bd602c2457e",
+              "name": "citation_style",
+              "value": "={{ (($json.body || $json).citation_style ?? ($json.body || $json)['Citation style (APA/IEEE/BibTeX)'] ?? 'APA') }}",
+              "type": "string"
+            },
+            {
+              "id": "9cd91a38-35d1-5315-ad6a-6c57f1c3e560",
+              "name": "require_human_approval",
+              "value": "={{ ['true','1','yes','on'].includes(String(($json.body || $json).require_human_approval ?? ($json.body || $json)['Require human approval before report/save'] ?? false).toLowerCase()) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "8e7e6ff8-3f23-53e3-96ff-76c02a5fbc6a",
+              "name": "delivery_channel",
+              "value": "={{ (($json.body || $json).delivery_channel ?? ($json.body || $json)['Delivery channel (none/webhook)'] ?? 'none') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -220,
+        120
+      ],
+      "id": "9ccec942-7dd1-519a-9f5c-743cc09caf40",
+      "name": "Research Request (edit values)",
+      "notes": "Dynamic input from manual/Form/Webhook: edit topic, follow_up, max_iterations, depth, source_types, language, audience, citation style, approval, delivery.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Why Code: multi-trigger input arrives in different shapes (manual/Form/webhook body).\nconst incoming = $input.first()?.json ?? {};\nconst raw = (incoming.body && typeof incoming.body === 'object') ? incoming.body : incoming;\nconst topic = typeof raw.topic === 'string' ? raw.topic.trim() : '';\nif (!topic) {\n  throw new Error('Validation failed: topic must be a non-empty string');\n}\nif (topic.length > 2000) {\n  throw new Error('Validation failed: topic too long (max 2000 characters)');\n}\nconst followUp = typeof raw.follow_up === 'string' ? raw.follow_up.trim() : '';\nif (followUp.length > 2000) {\n  throw new Error('Validation failed: follow_up too long (max 2000 characters)');\n}\nconst executionId = (typeof $execution !== 'undefined' && $execution && $execution.id) ? String($execution.id) : 'manual';\nconst runId = typeof raw.run_id === 'string' && raw.run_id.trim()\n  ? raw.run_id.trim()\n  : ('n8n-' + executionId + '-' + Date.now().toString(36));\nconst followUpId = followUp ? (typeof raw.follow_up_id === 'string' && raw.follow_up_id.trim() ? raw.follow_up_id.trim() : (runId + '-followup')) : '';\nconst maxProvided = raw.max_iterations;\nlet maxIterations = 3;\nif (maxProvided !== undefined && maxProvided !== null && String(maxProvided).trim() !== '') {\n  const maxRaw = Number(maxProvided);\n  if (!Number.isFinite(maxRaw) || !Number.isInteger(maxRaw) || maxRaw < 1 || maxRaw > 5) {\n    throw new Error('Validation failed: max_iterations must be an integer between 1 and 5');\n  }\n  maxIterations = maxRaw;\n}\nconst depths = ['quick', 'standard', 'deep'];\nconst rawDepth = String(raw.depth ?? '').trim().toLowerCase();\nif (rawDepth && !depths.includes(rawDepth)) {\n  throw new Error('Validation failed: depth must be one of quick, standard, deep');\n}\nconst depth = rawDepth || 'standard';\nconst toList = (value) => {\n  if (Array.isArray(value)) return value.map((v) => String(v).trim()).filter(Boolean);\n  if (typeof value === 'string') return value.split(',').map((v) => v.trim()).filter(Boolean);\n  return [];\n};\nconst sourceTypes = toList(raw.source_types);\nif (sourceTypes.length && !sourceTypes.includes('web') && !sourceTypes.includes('academic')) {\n  throw new Error('Validation failed: source_types must include web and/or academic');\n}\nconst truthy = (value) => value === true || ['true', '1', 'yes', 'on'].includes(String(value).toLowerCase());\nconst payload = {\n  topic,\n  follow_up: followUp,\n  follow_up_id: followUpId,\n  run_id: runId,\n  max_iterations: maxIterations,\n  depth,\n  output_language: String(raw.output_language || 'English').trim() || 'English',\n  audience: String(raw.audience || 'general').trim() || 'general',\n  citation_style: String(raw.citation_style || 'APA').trim() || 'APA',\n  require_human_approval: truthy(raw.require_human_approval),\n  delivery_channel: String(raw.delivery_channel || 'none').trim() || 'none',\n};\nif (sourceTypes.length) payload.source_types = sourceTypes;\nreturn [{ json: payload }];",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        120
+      ],
+      "id": "9dacab3c-e77f-545a-bc59-a64ee699b6fa",
+      "name": "Validate Input JSON",
+      "notes": "Why Code: normalises multi-trigger input (manual/Form/webhook body) and rejects invalid values before any network call.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/start",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        120
+      ],
+      "id": "d4133fbd-a0a8-5355-a13d-e99c6514f8da",
+      "name": "1 · Start (Recall + Plan)",
+      "notes": "Recall prior memory as context only; generate a structured plan and run_id. Pauses after planning when approval is required.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c295fe3b-8a1b-5e6b-bb29-d3cf6410bfb0",
+              "leftValue": "={{ Boolean($json.paused) && Boolean($json.require_human_approval) && $json.approved !== true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        120
+      ],
+      "id": "e8cc5469-66cd-55e0-8b88-99b0ccfa6be7",
+      "name": "Paused for Approval? (new)",
+      "notes": "NEW: when require_human_approval=true the run pauses after planning and waits for a form decision.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": 24,
+        "resumeUnit": "hours",
+        "formTitle": "Approve AI research run",
+        "formDescription": "=Run {{ $json.run_id }} is paused after planning. Approve, reject, or edit queries/sub-questions before execution.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldName": "decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "approve"
+                  },
+                  {
+                    "option": "reject"
+                  }
+                ]
+              },
+              "defaultValue": "approve",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Edited queries (one per line or comma separated)",
+              "fieldName": "edited_queries",
+              "fieldType": "textarea",
+              "placeholder": "Leave blank to keep planned queries",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Edited sub-questions (one per line)",
+              "fieldName": "edited_subquestions",
+              "fieldType": "textarea",
+              "placeholder": "Leave blank to keep planned sub-questions",
+              "requiredField": false
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.3,
+      "position": [
+        660,
+        20
+      ],
+      "id": "4dd10301-9743-5d0c-bbec-2d177bb1f0fd",
+      "name": "Wait for Approval (form · new)",
+      "notes": "NEW: Wait node v1.3 resume=form. Resumes the same execution when the approval form is submitted.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Why Code: merges the approval form submission with the run_id/plan stored by the Start node.\n// n8n Wait/Form submissions key fields by fieldLabel (verified live in execution data), not fieldName.\nconst start = $('1 · Start (Recall + Plan)').first().json;\nconst form = $input.first()?.json ?? {};\n// On Wait timeout the node passes the original pre-wait item (no form fields);\n// treat that as expiry so the execution ends cleanly instead of auto-approving.\nconst submitted = Boolean(\n  form.submittedAt || form.formMode ||\n  Object.prototype.hasOwnProperty.call(form, 'Decision') ||\n  Object.prototype.hasOwnProperty.call(form, 'decision')\n);\nif (!submitted) {\n  return [{\n    json: {\n      run_id: start.run_id || '',\n      decision: 'expire',\n      edited_queries: '',\n      edited_subquestions: '',\n      resume: false,\n    },\n  }];\n}\nconst pick = (...keys) => {\n  for (const key of keys) {\n    if (typeof form[key] === 'string' && form[key].trim()) return form[key];\n  }\n  return '';\n};\nconst decisionRaw = String(pick('decision', 'Decision', 'field-0')).trim().toLowerCase();\n// Fail closed: a missing/unknown decision must never auto-approve.\nconst decision = decisionRaw === 'approve' ? 'approve' : decisionRaw === 'reject' ? 'reject' : 'expire';\nconst editedQueries = pick('edited_queries', 'Edited queries (one per line or comma separated)', 'field-1');\nconst editedSubquestions = pick('edited_subquestions', 'Edited sub-questions (one per line)', 'field-2');\nreturn [{\n  json: {\n    run_id: start.run_id || '',\n    decision,\n    edited_queries: editedQueries,\n    edited_subquestions: editedSubquestions,\n    resume: false,\n  },\n}];",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        20
+      ],
+      "id": "960f7b3a-96d8-553e-954c-c2a2669e3547",
+      "name": "Approval Request (new)",
+      "notes": "Why Code: combines the stored run_id with approval form fields for POST /api/advanced/approve.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/approve",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        20
+      ],
+      "id": "ae12f5af-eb35-5b5b-aebb-90092f2dc32d",
+      "name": "Approval Decision (new)",
+      "notes": "Approve/reject the stored run; optional edited queries/sub-questions are applied; resume=false here.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3dedc278-93b3-5eb7-a995-55fd30c07e42",
+              "leftValue": "={{ $json.approval_status === 'approved' && $json.approved === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        20
+      ],
+      "id": "ec21db60-b080-5cd8-9ff4-7bca8ec62c3e",
+      "name": "Approval Granted? (new)",
+      "notes": "NEW: approve → resume stored run; reject/expired → clean terminal outcome.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/resume",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ run_id: $json.run_id }) }}",
+        "options": {
+          "timeout": 540000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        -40
+      ],
+      "id": "c5a4446a-b9a4-516e-baef-d82c79cdf07e",
+      "name": "Resume Approved Run (new)",
+      "notes": "Resume the approved run from RunStore state (no re-planning); returns the final state.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first()?.json ?? {};\nconst status = String(state.approval_status || 'not_approved');\nreturn [{\n  json: {\n    run_id: state.run_id || '',\n    topic: state.topic || '',\n    approval_status: status,\n    rejected: Boolean(state.rejected),\n    report_generated: false,\n    message: status === 'expired' ? 'Approval expired; run not executed.' : 'Run rejected or not approved; report not generated.',\n  },\n}];",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        140
+      ],
+      "id": "c7a655e1-56eb-5790-ac64-4bd1e2cce543",
+      "name": "Approval Closed (new)",
+      "notes": "Why Code: compact terminal output for rejected/expired approval.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "28a172be-c992-51d4-89ac-f6716aa6f059",
+              "leftValue": "={{ Array.isArray($json.pending_queries) && $json.pending_queries.length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        260
+      ],
+      "id": "5c6a4e35-cccb-5864-bc12-a5ebe79c2bcd",
+      "name": "Planned Queries?",
+      "notes": "Hard guard: research loop needs at least one fresh planned query.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/step",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        280
+      ],
+      "id": "eb1699d2-0eb7-5bce-92a8-c2bb4b7b5cf2",
+      "name": "2 · Research Step (bounded loop)",
+      "notes": "Search + rank + extract + evidence + coverage critic; repeat via loop edge. Non-idempotent: no automatic retry.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ed56168a-277b-5a1b-9334-0acdc484c182",
+              "leftValue": "={{ Boolean($json.needs_more_research) && Number($json.iteration) < Number($json.max_iterations) && Array.isArray($json.pending_queries) && $json.pending_queries.length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        280
+      ],
+      "id": "719c11d8-a441-56a2-9da6-7c3e6c9f0b69",
+      "name": "Continue Research Loop?",
+      "notes": "Loop only while the coverage critic requests more research, cap is not reached, and fresh queries exist.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5552973e-1b31-52e7-b936-81affd0f84be",
+              "leftValue": "={{ Array.isArray($json.pages) && $json.pages.length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        460
+      ],
+      "id": "fde9c678-49eb-58bd-968d-a25a26285e5a",
+      "name": "Has Sources?",
+      "notes": "Stop early with a clear error when no page content was extracted.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        580
+      ],
+      "id": "9d6ae2e9-178e-5264-b4e7-b8b1259a7a87",
+      "name": "3 · Verify Claims",
+      "notes": "Validate exact quotes, corroboration, conflicts, recency; assign statuses and heuristic confidence.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/critique",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        580
+      ],
+      "id": "8b58aa33-6709-5243-b63d-2f88617336e7",
+      "name": "4 · Final Critique",
+      "notes": "Adversarial critique with bounded feedback: exact-passage and source checks, optional follow-up research requests.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e8a44f8d-d5a2-5a8e-8252-916b96fa6f39",
+              "leftValue": "={{ Boolean($json.adversarial_critique && $json.adversarial_critique.needs_more_research) && Number($json.iteration || 0) < Number($json.max_iterations || 0) && Array.isArray($json.pending_queries) && $json.pending_queries.length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        580
+      ],
+      "id": "02872de2-473f-5ef0-a361-50acfbd97ded",
+      "name": "Critique Feedback Needed? (new)",
+      "notes": "NEW: critique feedback edge back to the research step when more evidence is requested.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6ef63375-2f94-551b-a9dd-897eff26477c",
+              "leftValue": "={{ Boolean($json.require_human_approval) && $json.approved !== true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        580
+      ],
+      "id": "f065c89a-c2ed-5ed8-b56b-3aa8bc0ea2d4",
+      "name": "Approval Required? (new)",
+      "notes": "NEW: optional human approval gate. Approve a run with POST /api/advanced/approve.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "=Human approval required for run {{ $json.run_id || '(unknown)' }}. Approve via POST /api/advanced/approve and resume."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        380
+      ],
+      "id": "7b8951f8-f39e-553f-80aa-30b86c4c34a9",
+      "name": "Approval Required (StopAndError · new)",
+      "notes": "NEW: stops before report/save when approval is required and not yet granted.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/report",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2200,
+        580
+      ],
+      "id": "f1758179-b63f-5128-ac3b-9bdbe9a81b06",
+      "name": "5 · Write Report",
+      "notes": "Write the sectioned claim-level report with code-inserted citations. Non-idempotent: no automatic retry.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/save",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2420,
+        580
+      ],
+      "id": "8cd467f1-f00b-52e4-83cc-2b133ade5d1d",
+      "name": "6 · Save Report & Memory",
+      "notes": "Save markdown/PDF/BibTeX/RIS exports and idempotent SQLite memory (keyed by run_id). Retry 3x (fixed 2s) is safe because save is an idempotent upsert.",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a31d2d94-d949-559d-bb90-a6ce41126288",
+              "leftValue": "={{ typeof $json.follow_up === 'string' && $json.follow_up.trim().length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        580
+      ],
+      "id": "2d5a03e8-4b0b-5253-9747-94447349ffeb",
+      "name": "Follow-up Requested?",
+      "notes": "Route to follow-up only when a non-empty question was supplied.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.RESEARCH_BRIDGE_URL || 'http://127.0.0.1:8788') }}/api/advanced/followup",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.RESEARCH_BRIDGE_TOKEN || '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2860,
+        760
+      ],
+      "id": "861518e4-4654-5da0-a9f7-c216d965d912",
+      "name": "7 · Answer Follow-up",
+      "notes": "Answer from the saved report and extracted sources; idempotent by (run_id, follow_up_id). Retry 3x (fixed 2s).",
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first()?.json ?? {};\nif (typeof state.report !== 'string' || !state.report.trim()) {\n  throw new Error('Validation failed: final state has no report');\n}\n// JSON round-trip guard: state must be serialisable before downstream use.\nconst serialised = JSON.stringify(state);\nconst parsed = JSON.parse(serialised);\nconst counts = parsed.verification_counts || {};\nconst iterationLog = Array.isArray(parsed.iteration_log) ? parsed.iteration_log : [];\nreturn [{\n  json: {\n    run_id: parsed.run_id || '',\n    topic: parsed.topic || '',\n    memory_id: parsed.memory_id ?? null,\n    report_path: parsed.report_path || '',\n    exports: parsed.exports || {},\n    issues: Array.isArray(parsed.issues) ? parsed.issues : [],\n    sources: Array.isArray(parsed.pages) ? parsed.pages.length : 0,\n    claims: Array.isArray(parsed.verification) ? parsed.verification.length : 0,\n    verification_counts: counts,\n    iterations: iterationLog.length,\n    iteration_decisions: iterationLog.map((entry) => ({\n      iteration: entry.iteration,\n      decision: entry.decision,\n      reason: entry.reason,\n    })),\n    follow_up: parsed.follow_up || '',\n    follow_up_answer: parsed.follow_up_answer || '',\n    delivery_channel: parsed.delivery_channel || 'none',\n    report_excerpt: parsed.report.slice(0, 1200),\n  },\n}];",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3100,
+        580
+      ],
+      "id": "745921d4-b551-5987-a72e-f561876e9e38",
+      "name": "Validate Final JSON",
+      "notes": "Why Code: validates report presence and JSON round-trip; outputs a compact run summary including exports and run_id.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1802fcbd-7d06-5076-abe5-6780ba458b3d",
+              "leftValue": "={{ Boolean($json.delivery_channel && $json.delivery_channel !== 'none') && Boolean($env.RESEARCH_DELIVERY_WEBHOOK_URL) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3320,
+        580
+      ],
+      "id": "783fdcc7-7c91-5bd7-8611-e92f31085d00",
+      "name": "Delivery Configured? (new)",
+      "notes": "NEW: optional generic webhook delivery. Set RESEARCH_DELIVERY_WEBHOOK_URL in n8n env and request delivery_channel=webhook.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.RESEARCH_DELIVERY_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ event: 'research_report_completed', topic: $json.topic, run_id: $json.run_id, report_path: $json.report_path, exports: $json.exports, verification_counts: $json.verification_counts, report_excerpt: $json.report_excerpt }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3540,
+        760
+      ],
+      "id": "e0365c08-ecda-5dad-a6e2-9a008eb98357",
+      "name": "NEW · Deliver to Webhook (optional)",
+      "notes": "NEW: delivers a compact completion payload to RESEARCH_DELIVERY_WEBHOOK_URL. Delivery failure does not discard the saved report. No automatic retry because the receiver's idempotency is not verified.",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3760,
+        580
+      ],
+      "id": "d3cca6fa-5520-5a23-b1c5-76dfa84ec9b8",
+      "name": "NEW · Done (summary output)",
+      "notes": "NEW: terminal node so webhook callers using lastNode receive the compact summary.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "=Bridge request failed at {{ $json.step_failed || $json.step_ok || 'bridge-step' }}. Error: {{ typeof $json.error === 'string' ? $json.error : JSON.stringify($json.error || $json) }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        -140
+      ],
+      "id": "4adf34df-a71d-500a-b9a5-54d55dc160cc",
+      "name": "Error Handler (stop with detail)",
+      "notes": "StopAndError (upgraded from Code throw): error branch target for every HTTP step after retries are exhausted.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "No fresh research queries were returned by the planner. Check the topic, source types, budget, or bridge logs."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        660,
+        60
+      ],
+      "id": "2c764d52-f755-5fb0-b609-42f1fdeb2152",
+      "name": "No Queries Error",
+      "notes": "StopAndError: raised when the planner returns no fresh queries.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "No source pages were extracted; cannot verify or write a grounded report. Check search/academic connectivity or bridge logs."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        340
+      ],
+      "id": "5c848634-21af-5f5e-91f4-bab4d9452fb9",
+      "name": "No Sources Error",
+      "notes": "StopAndError: raised when no webpage content could be extracted.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Research Request (edit values)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NEW · Webhook Trigger (dynamic input)": {
+      "main": [
+        [
+          {
+            "node": "Research Request (edit values)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NEW · Form Trigger (dynamic input)": {
+      "main": [
+        [
+          {
+            "node": "Research Request (edit values)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NEW · Telegram Trigger (optional, disabled)": {
+      "main": [
+        [
+          {
+            "node": "Research Request (edit values)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Request (edit values)": {
+      "main": [
+        [
+          {
+            "node": "Validate Input JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Input JSON": {
+      "main": [
+        [
+          {
+            "node": "1 · Start (Recall + Plan)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 · Start (Recall + Plan)": {
+      "main": [
+        [
+          {
+            "node": "Paused for Approval? (new)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paused for Approval? (new)": {
+      "main": [
+        [
+          {
+            "node": "Wait for Approval (form · new)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Planned Queries?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Approval (form · new)": {
+      "main": [
+        [
+          {
+            "node": "Approval Request (new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Request (new)": {
+      "main": [
+        [
+          {
+            "node": "Approval Decision (new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Decision (new)": {
+      "main": [
+        [
+          {
+            "node": "Approval Granted? (new)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Granted? (new)": {
+      "main": [
+        [
+          {
+            "node": "Resume Approved Run (new)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Approval Closed (new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Approved Run (new)": {
+      "main": [
+        [
+          {
+            "node": "Validate Final JSON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Closed (new)": {
+      "main": [
+        [
+          {
+            "node": "NEW · Done (summary output)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planned Queries?": {
+      "main": [
+        [
+          {
+            "node": "2 · Research Step (bounded loop)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Queries Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 · Research Step (bounded loop)": {
+      "main": [
+        [
+          {
+            "node": "Continue Research Loop?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue Research Loop?": {
+      "main": [
+        [
+          {
+            "node": "2 · Research Step (bounded loop)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Has Sources?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Sources?": {
+      "main": [
+        [
+          {
+            "node": "3 · Verify Claims",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Sources Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 · Verify Claims": {
+      "main": [
+        [
+          {
+            "node": "4 · Final Critique",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 · Final Critique": {
+      "main": [
+        [
+          {
+            "node": "Critique Feedback Needed? (new)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Critique Feedback Needed? (new)": {
+      "main": [
+        [
+          {
+            "node": "2 · Research Step (bounded loop)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Approval Required? (new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Required? (new)": {
+      "main": [
+        [
+          {
+            "node": "Approval Required (StopAndError · new)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "5 · Write Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 · Write Report": {
+      "main": [
+        [
+          {
+            "node": "6 · Save Report & Memory",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6 · Save Report & Memory": {
+      "main": [
+        [
+          {
+            "node": "Follow-up Requested?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow-up Requested?": {
+      "main": [
+        [
+          {
+            "node": "7 · Answer Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Validate Final JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7 · Answer Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Validate Final JSON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Handler (stop with detail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Final JSON": {
+      "main": [
+        [
+          {
+            "node": "Delivery Configured? (new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delivery Configured? (new)": {
+      "main": [
+        [
+          {
+            "node": "NEW · Deliver to Webhook (optional)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NEW · Done (summary output)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NEW · Deliver to Webhook (optional)": {
+      "main": [
+        [
+          {
+            "node": "NEW · Done (summary output)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "errorWorkflow": "48NFx4NRoB2DDGkm"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "description": "Main workflow (inactive by design): env-based RESEARCH_BRIDGE_URL/ RESEARCH_DELIVERY_WEBHOOK_URL; Webhook/Form/optional Telegram + manual triggers; bounded research loop; adversarial critique feedback edge; StopAndError branches; retries/timeouts; approval gate; exports; follow-up routing; JSON validation."
+  },
+  "tags": []
+}

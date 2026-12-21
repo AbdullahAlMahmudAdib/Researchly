@@ -1,0 +1,58 @@
+{
+  "name": "AI Research Assistant — Error Workflow (new)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4415d37a-fbba-5345-b423-808dc6b6bff4",
+      "name": "Error Trigger",
+      "notes": "Workflow-level Error Trigger: fires when the main workflow fails. Set this workflow as the main workflow's errorWorkflow.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Why Code: formats n8n Error Trigger payload into a compact, safe log record.\nconst data = $input.first()?.json ?? {};\nconst execution = data.execution || {};\nconst workflow = data.workflow || {};\nconst error = execution.error || data.error || {};\nreturn [{\n  json: {\n    handler: 'ai-research-assistant-error-workflow',\n    failed_workflow_id: workflow.id || '',\n    failed_workflow_name: workflow.name || '',\n    execution_id: execution.id || '',\n    execution_url: execution.url || '',\n    last_node_executed: execution.lastNodeExecuted || '',\n    error_message: String(error.message || data.error_message || 'unknown error').slice(0, 1000),\n    error_stack: String(error.stack || '').slice(0, 2000),\n    failed_at: new Date().toISOString(),\n  },\n}];",
+        "mode": "runOnceForAllItems"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "2b29f518-318c-5160-a7f5-2dda00b5c082",
+      "name": "Format Workflow Error (new)",
+      "notes": "Why Code: normalises Error Trigger payload (execution/workflow/error) for logs without exposing secrets.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Workflow Error (new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "description": "NEW: Error Trigger workflow to capture failures from the main research workflow."
+  },
+  "tags": []
+}

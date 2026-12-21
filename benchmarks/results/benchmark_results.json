@@ -1,0 +1,882 @@
+{
+  "generated_at": "2026-12-20T11:07:00+00:00",
+  "benchmark_type": "offline verification-layer benchmark with scripted adversarial model output",
+  "questions": 12,
+  "claims_per_question": 5,
+  "statuses": [
+    "Verified",
+    "Partially Verified",
+    "Unsupported",
+    "Conflicting Evidence",
+    "Outdated"
+  ],
+  "baseline": {
+    "status_field": "baseline_status",
+    "total_claims": 60,
+    "exact_status_accuracy": 0.4,
+    "exact_correct": 24,
+    "unsafe_accepts": 24,
+    "unsafe_accept_rate": 0.6667,
+    "unsafe_gold_claims": 36,
+    "false_rejects": 0,
+    "false_reject_rate": 0.0,
+    "safe_gold_claims": 24,
+    "accepted_by_gold": {
+      "Verified": {
+        "count": 12,
+        "accepted": 12
+      },
+      "Partially Verified": {
+        "count": 12,
+        "accepted": 12
+      },
+      "Unsupported": {
+        "count": 12,
+        "accepted": 0
+      },
+      "Conflicting Evidence": {
+        "count": 12,
+        "accepted": 12
+      },
+      "Outdated": {
+        "count": 12,
+        "accepted": 12
+      }
+    }
+  },
+  "upgraded": {
+    "status_field": "upgraded_status",
+    "total_claims": 60,
+    "exact_status_accuracy": 1.0,
+    "exact_correct": 60,
+    "unsafe_accepts": 0,
+    "unsafe_accept_rate": 0.0,
+    "unsafe_gold_claims": 36,
+    "false_rejects": 0,
+    "false_reject_rate": 0.0,
+    "safe_gold_claims": 24,
+    "accepted_by_gold": {
+      "Verified": {
+        "count": 12,
+        "accepted": 12
+      },
+      "Partially Verified": {
+        "count": 12,
+        "accepted": 12
+      },
+      "Unsupported": {
+        "count": 12,
+        "accepted": 0
+      },
+      "Conflicting Evidence": {
+        "count": 12,
+        "accepted": 0
+      },
+      "Outdated": {
+        "count": 12,
+        "accepted": 0
+      }
+    }
+  },
+  "questions_fully_correct": {
+    "baseline": 0,
+    "upgraded": 12
+  },
+  "caveat": "Scripted model responses isolate verifier rules; these numbers do not measure live search quality or real LLM accuracy.",
+  "records": [
+    {
+      "question": "Model Context Protocol (MCP)",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Model Context Protocol (MCP)",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Model Context Protocol (MCP)",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Model Context Protocol (MCP)",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Model Context Protocol (MCP)",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "OAuth 2.0 authorization framework",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "OAuth 2.0 authorization framework",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "OAuth 2.0 authorization framework",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "OAuth 2.0 authorization framework",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "OAuth 2.0 authorization framework",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Transport Layer Security (TLS)",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Transport Layer Security (TLS)",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Transport Layer Security (TLS)",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Transport Layer Security (TLS)",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Transport Layer Security (TLS)",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "SQLite database engine",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "SQLite database engine",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "SQLite database engine",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "SQLite database engine",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "SQLite database engine",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "WebAssembly runtime format",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "WebAssembly runtime format",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "WebAssembly runtime format",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "WebAssembly runtime format",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "WebAssembly runtime format",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "HTTP/2 protocol",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "HTTP/2 protocol",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "HTTP/2 protocol",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "HTTP/2 protocol",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "HTTP/2 protocol",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Git version control system",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Git version control system",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Git version control system",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Git version control system",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Git version control system",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "DNS domain name system",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "DNS domain name system",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "DNS domain name system",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "DNS domain name system",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "DNS domain name system",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Docker container isolation",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Docker container isolation",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "Docker container isolation",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Docker container isolation",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "Docker container isolation",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "JSON data interchange format",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "JSON data interchange format",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "JSON data interchange format",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "JSON data interchange format",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "JSON data interchange format",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "GraphQL query language",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "GraphQL query language",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "GraphQL query language",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "GraphQL query language",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "GraphQL query language",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "OpenTelemetry observability",
+      "claim_index": 1,
+      "gold": "Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Verified",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "OpenTelemetry observability",
+      "claim_index": 2,
+      "gold": "Partially Verified",
+      "baseline_status": "Verified",
+      "upgraded_status": "Partially Verified",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": true,
+      "baseline_accepted": true,
+      "upgraded_accepted": true
+    },
+    {
+      "question": "OpenTelemetry observability",
+      "claim_index": 3,
+      "gold": "Unsupported",
+      "baseline_status": "Unsupported",
+      "upgraded_status": "Unsupported",
+      "baseline_exact": true,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": false,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "OpenTelemetry observability",
+      "claim_index": 4,
+      "gold": "Conflicting Evidence",
+      "baseline_status": "Verified",
+      "upgraded_status": "Conflicting Evidence",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    },
+    {
+      "question": "OpenTelemetry observability",
+      "claim_index": 5,
+      "gold": "Outdated",
+      "baseline_status": "Verified",
+      "upgraded_status": "Outdated",
+      "baseline_exact": false,
+      "upgraded_exact": true,
+      "gold_factual": false,
+      "baseline_accepted": true,
+      "upgraded_accepted": false
+    }
+  ],
+  "question_stats": [
+    {
+      "question": "Model Context Protocol (MCP)",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "OAuth 2.0 authorization framework",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "Transport Layer Security (TLS)",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "SQLite database engine",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "WebAssembly runtime format",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "HTTP/2 protocol",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "Git version control system",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "DNS domain name system",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "Docker container isolation",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "JSON data interchange format",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "GraphQL query language",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    },
+    {
+      "question": "OpenTelemetry observability",
+      "claims": 5,
+      "baseline_correct": 2,
+      "upgraded_correct": 5
+    }
+  ]
+}
